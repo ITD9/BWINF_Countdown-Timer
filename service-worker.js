@@ -1,6 +1,6 @@
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open("pwa-cache").then(cache => {
+    caches.open("pwa-cache-v2").then(cache => {
       return cache.addAll([
         "/",
         "/index.html",
@@ -17,6 +17,18 @@ self.addEventListener("install", event => {
         "media/settings-icon.svg",
       ]);
     })
+  );
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== "pwa-cache-v2")
+          .map(key => caches.delete(key))
+      )
+    )
   );
 });
 
